@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+interface Props { light?:boolean; compact?:boolean; to?:string; }
+export default function Brand({light=false,compact=false,to='/'}:Props) {return <Link to={to} aria-label="GEM home" className={`flex items-center gap-2.5 ${light?'text-surface':'text-foreground'}`}><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary font-display text-2xl font-extrabold text-ink">G<span className="mb-3 ml-0.5 h-1.5 w-1.5 rounded-full bg-ink"/></span>{!compact&&<span className="font-display text-[27px] font-extrabold tracking-[-.07em]">GEM<span className="text-primary">.</span></span>}</Link>;}

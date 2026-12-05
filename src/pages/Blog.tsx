@@ -1,0 +1,2 @@
+import BlogCards from '@/components/features/BlogCards';
+export default function Blog(){return <div className="mx-auto max-w-[1280px] px-6 py-16"><p className="eyebrow">The GEM journal</p><h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">A little knowledge.<br/><span className="text-primary-strong">A lot of momentum.</span></h1><p className="mt-5 max-w-xl text-base leading-relaxed text-muted">Practical notes on training, nutrition and running a better gym. General education, not medical advice.</p><div className="mt-12"><BlogCards/></div></div>;}

@@ -1,0 +1,12 @@
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { useGem } from '@/context/GemContext';
+import { money } from '@/lib/utils';
+interface Props { expanded?:boolean; }
+export default function RevenueChart({expanded=false}:Props) {
+ const {data}=useGem();const invoices=data.records.billing||[];
+ const chart=['Oct','Nov','Dec'].map((month,index)=>({month,total:invoices.filter(r=>r.status==='Paid'&&Number(r.date.slice(5,7))===index+10).reduce((s,r)=>s+r.value,0)}));
+ const total=invoices.filter(r=>r.status==='Paid').reduce((s,r)=>s+r.value,0);
+ return <section className="panel p-5 sm:p-6"><div className="flex items-center justify-between"><div><h2 className="section-heading">Revenue overview</h2><p className="mt-1 text-xs text-muted">Paid invoices · Sample workspace</p></div><Link to="/dashboard/billing" className="flex min-h-11 items-center gap-1 text-xs font-semibold text-primary-strong">View report <ArrowUpRight size={15}/></Link></div><div className="mb-5 mt-5 flex items-baseline gap-3"><span className="font-display text-3xl font-extrabold">{money(total)}</span><span className="success-badge">Collected</span></div><div className={expanded?'h-80':'h-[218px]'}><ResponsiveContainer width="100%" height="100%"><AreaChart data={chart} margin={{top:8,right:8,left:-15,bottom:0}}><defs><linearGradient id="revenue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={.23}/><stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0}/></linearGradient></defs><CartesianGrid stroke="hsl(var(--line))" vertical={false} strokeDasharray="3 4"/><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill:'hsl(var(--muted))'}} dy={10}/><YAxis tickFormatter={v=>`₹${v/1000}k`} axisLine={false} tickLine={false} tick={{fill:'hsl(var(--muted))'}}/><Tooltip formatter={(v:number)=>[money(v),'Collections']} contentStyle={{background:'hsl(var(--surface))',border:'1px solid hsl(var(--line))',borderRadius:12,color:'hsl(var(--foreground))'}}/><Area type="monotone" dataKey="total" stroke="hsl(var(--primary))" strokeWidth={3} fill="url(#revenue)" isAnimationActive={false}/></AreaChart></ResponsiveContainer></div><div className="mt-4 flex items-center gap-2 border-t border-line pt-4 text-[11px] text-muted"><span className="h-2 w-2 rounded-full bg-primary"/>Membership collections <span className="ml-auto">Oct – Dec 2026</span></div></section>;
+}

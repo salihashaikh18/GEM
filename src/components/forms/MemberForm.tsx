@@ -1,0 +1,12 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertCircle } from 'lucide-react';
+import { memberSchema, type MemberValues } from '@/lib/validations';
+import { useGem } from '@/context/GemContext';
+import type { Member } from '@/types';
+interface Props { member?:Member; onDone:()=>void; }
+export default function MemberForm({member,onDone}:Props) {
+ const {saveMember,data}=useGem();const {register,handleSubmit,formState:{errors}}=useForm<MemberValues>({resolver:zodResolver(memberSchema),defaultValues:member||{name:'',email:'',phone:'',plan:'Essential',status:'Active',expiry:'2027-01-05',trainer:'Unassigned'}});
+ const save=(values:MemberValues)=>{saveMember({...values,id:member?.id||crypto.randomUUID(),joined:member?.joined||'2026-12-05',initials:values.name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()});onDone();};
+ return <form onSubmit={handleSubmit(save)} className="space-y-4"><p className="text-xs leading-relaxed text-muted">Demo record only. Do not enter real personal or health information.</p>{(['name','email','phone'] as const).map(key=><label key={key} className="label capitalize">{key}<input {...register(key)} type={key==='email'?'email':'text'} className="field" aria-invalid={!!errors[key]}/>{errors[key]&&<span role="alert" className="mt-1 flex items-center gap-1 text-xs normal-case text-danger"><AlertCircle size={13}/>{errors[key]?.message}</span>}</label>)}<div className="grid grid-cols-2 gap-4"><label className="label">Membership<select {...register('plan')} className="field">{data.records.memberships.map(p=><option key={p.id}>{p.title}</option>)}</select></label><label className="label">Status<select {...register('status')} className="field">{['Active','Trial','Frozen','Expired'].map(s=><option key={s}>{s}</option>)}</select></label></div><label className="label">Expiry date<input type="date" {...register('expiry')} className="field"/>{errors.expiry&&<span className="text-xs text-danger">{errors.expiry.message}</span>}</label><label className="label">Assigned professional<select {...register('trainer')} className="field"><option>Unassigned</option>{data.users.filter(u=>u.role==='trainer'||u.role==='nutritionist').map(u=><option key={u.id}>{u.name}</option>)}</select></label><div className="flex justify-end gap-3 pt-2"><button type="button" className="btn-secondary" onClick={onDone}>Cancel</button><button type="submit" className="btn-primary">{member?'Save changes':'Create member'}</button></div></form>;
+}

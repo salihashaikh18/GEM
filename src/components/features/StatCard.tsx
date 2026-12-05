@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, type LucideIcon } from 'lucide-react';
+interface Props { label:string; value:string; note:string; icon:LucideIcon; to:string; accent?:boolean; }
+export default function StatCard({label,value,note,icon:Icon,to,accent=false}:Props) {return <Link to={to} className="panel group p-5 transition-transform hover:-translate-y-1"><div className="flex items-center justify-between"><span className="text-xs font-medium text-muted">{label}</span><span className={`flex h-9 w-9 items-center justify-center rounded-lg ${accent?'bg-primary/10 text-primary-strong':'bg-background text-muted'}`}><Icon size={18}/></span></div><div className="mt-3 flex items-end justify-between"><p className="font-display text-[29px] font-extrabold leading-none tracking-tight">{value}</p><ArrowUpRight size={18} className="text-muted opacity-0 group-hover:opacity-100"/></div><p className="mt-3 text-[11px] text-muted">{note}</p></Link>;}

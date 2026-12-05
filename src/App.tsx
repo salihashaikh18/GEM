@@ -1,0 +1,27 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { GemProvider } from '@/context/GemContext';
+import ErrorBoundary from '@/components/features/ErrorBoundary';
+import PublicLayout from '@/components/layout/PublicLayout';
+import DashboardLayout from '@/components/layout/DashboardLayout';
+import ScrollToTop from '@/components/layout/ScrollToTop';
+import Home from '@/pages/Home';
+import NotFound from '@/pages/NotFound';
+const Dashboard=lazy(()=>import('@/pages/Dashboard'));
+const Members=lazy(()=>import('@/pages/Members'));
+const ModulePage=lazy(()=>import('@/pages/ModulePage'));
+const Analytics=lazy(()=>import('@/pages/Analytics'));
+const Assistant=lazy(()=>import('@/pages/Assistant'));
+const Profile=lazy(()=>import('@/pages/Profile'));
+const Settings=lazy(()=>import('@/pages/Settings'));
+const Auth=lazy(()=>import('@/pages/Auth'));
+const About=lazy(()=>import('@/pages/About'));
+const Features=lazy(()=>import('@/pages/Features'));
+const MembershipPlans=lazy(()=>import('@/pages/MembershipPlans'));
+const Blog=lazy(()=>import('@/pages/Blog'));
+const Article=lazy(()=>import('@/pages/Article'));
+const Faq=lazy(()=>import('@/pages/Faq'));
+const Contact=lazy(()=>import('@/pages/Contact'));
+const Legal=lazy(()=>import('@/pages/Legal'));
+export default function App(){return <ErrorBoundary><GemProvider><BrowserRouter><ScrollToTop/><Suspense fallback={<div className="flex min-h-[65vh] items-center justify-center text-sm text-muted">Loading your GEM workspace…</div>}><Routes><Route element={<PublicLayout/>}><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/features" element={<Features/>}/><Route path="/membership-plans" element={<MembershipPlans/>}/><Route path="/blog" element={<Blog/>}/><Route path="/blog/:slug" element={<Article/>}/><Route path="/contact" element={<Contact/>}/><Route path="/faq" element={<Faq/>}/><Route path="/privacy" element={<Legal/>}/><Route path="/terms" element={<Legal/>}/><Route path="/platform-admin" element={<Legal/>}/><Route path="/access-denied" element={<NotFound/>}/></Route>{['/login','/admin-login','/register','/forgot-password','/reset-password'].map(path=><Route key={path} path={path} element={<Auth key={path}/>}/>)}<Route path="/dashboard" element={<DashboardLayout/>}><Route index element={<Dashboard/>}/><Route path="members" element={<Members/>}/><Route path="analytics" element={<Analytics/>}/><Route path="assistant" element={<Assistant/>}/><Route path="profile" element={<Profile/>}/><Route path="settings" element={<Settings/>}/><Route path=":module" element={<ModulePage/>}/></Route><Route path="*" element={<NotFound/>}/></Routes></Suspense><Toaster position="bottom-right" richColors closeButton/></BrowserRouter></GemProvider></ErrorBoundary>;}
